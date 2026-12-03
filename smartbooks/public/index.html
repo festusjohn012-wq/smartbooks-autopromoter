@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1B4DE4" />
+<title>SmartBooks AutoPromoter</title>
+<meta name="description" content="Automatically promote your books on Facebook Pages, on a schedule that runs in the cloud." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div id="authScreen" class="auth-screen hidden">
+  <div class="auth-art">
+    <div class="auth-art-inner">
+      <div class="brand brand-lg">
+        <span class="brand-mark">📚</span>
+        <span>SmartBooks<em>AutoPromoter</em></span>
+      </div>
+      <h1>Your books, promoted<br />while you sleep.</h1>
+      <p>Upload once. SmartBooks writes fresh Facebook posts and publishes them on a cloud schedule — even when your phone is off.</p>
+      <ul class="auth-points">
+        <li><span>✍️</span> AI captions from your own book details</li>
+        <li><span>🔄</span> Fair rotation across every book</li>
+        <li><span>⏰</span> Runs 24/7 in the cloud</li>
+      </ul>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <form id="authForm" class="auth-form">
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="muted" id="authSub">Sign in to your promotion dashboard.</p>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="username" required placeholder="you@example.com" />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters" />
+      </label>
+      <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Sign in</button>
+      <p class="auth-error" id="authError"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">📚</span>
+      <span>SmartBooks<em>AutoPromoter</em></span>
+    </div>
+    <nav class="nav" id="sideNav">
+      <a href="#dashboard" data-view="dashboard"><i class="ico">▦</i> Dashboard</a>
+      <a href="#books" data-view="books"><i class="ico">📖</i> My Books</a>
+      <a href="#calendar" data-view="calendar"><i class="ico">🗓</i> Calendar</a>
+      <a href="#history" data-view="history"><i class="ico">🕘</i> Post History</a>
+      <a href="#settings" data-view="settings"><i class="ico">⚙️</i> Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="auto-chip" id="autoChip">Checking…</div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p class="muted" id="pageSub">Your promotion engine at a glance.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="auto-toggle" id="autoToggleWrap">
+          <span class="auto-label">Auto promotion</span>
+          <button class="switch" id="autoSwitch" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <button class="btn btn-primary" id="newBookBtn">+ Add book</button>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+
+  <nav class="bottomnav" id="bottomNav">
+    <a href="#dashboard" data-view="dashboard"><span>▦</span>Home</a>
+    <a href="#books" data-view="books"><span>📖</span>Books</a>
+    <a href="#calendar" data-view="calendar"><span>🗓</span>Calendar</a>
+    <a href="#history" data-view="history"><span>🕘</span>History</a>
+    <a href="#settings" data-view="settings"><span>⚙️</span>Settings</a>
+  </nav>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="modalRoot"></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

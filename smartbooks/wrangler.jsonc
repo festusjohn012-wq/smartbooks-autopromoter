@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smartbooks-autopromoter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Static frontend (public/) + Worker API on the same origin.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Persistent database
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "smartbooks",
+      "database_id": "REPLACE_WITH_YOUR_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Book cover image storage
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "smartbooks-covers"
+    }
+  ],
+
+  // AI post generation (Workers AI - no API key needed)
+  "ai": { "binding": "AI" },
+
+  // Cloud scheduler: runs every 5 minutes, independent of the user's browser/phone
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+
+  "vars": {
+    // Public base URL of the deployed app. Set after first deploy.
+    "APP_URL": "https://smartbooks-autopromoter.YOUR-SUBDOMAIN.workers.dev",
+    // Facebook Graph API version
+    "FB_API_VERSION": "v23.0"
+  }
+}
